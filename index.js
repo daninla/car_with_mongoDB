@@ -6,13 +6,13 @@ const http = require("http");
 const app = express();
 
 const { errorHandler, notFound } = require("./src/middlewares/errorHandler.mv");
-const carRouter = require("./src/routers/carRouter");
+const router = require("./src/routers/index");
 
 require("./src/db/models");
 
 app.use(express.json());
 app.use(cors());
-app.use("/api/cars", carRouter);
+app.use("/api", router);
 app.use(notFound);
 app.use(errorHandler);
 

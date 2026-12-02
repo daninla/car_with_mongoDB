@@ -4,9 +4,7 @@ const yup = require("yup");
 
 const { MongoServerError, MongoNetworkError } = mongoose.mongo;
 
-// Приводим любую ошибку к http-error с понятным типом
 const normalizeError = (err) => {
-  // Уже http-error (в том числе от express.json при кривом JSON)
   if (createError.isHttpError(err)) {
     return err.type ? err : Object.assign(err, { type: "http" });
   }
@@ -79,7 +77,7 @@ const errorHandler = (err, req, res, next) => {
   const isServerError = error.status >= 500;
 
   if (isServerError) {
-    console.error(err); // логируем оригинал, а не обёртку
+    console.error(err);
   }
 
   res.status(error.status).json({

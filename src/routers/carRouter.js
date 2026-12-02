@@ -1,7 +1,7 @@
 const { Router } = require("express");
 
 const carController = require("../controllers/CarController");
-const { pagination } = require("../middlewares/pagination.mv");
+const { pagination, multerCarLogo } = require("../middlewares/index");
 
 const carRouter = Router();
 
@@ -11,7 +11,14 @@ carRouter.get("/color/:color", carController.getByColor);
 carRouter.get("/:id", carController.getById);
 
 carRouter.post("/", carController.create);
+
 carRouter.patch("/:id", carController.update);
+carRouter.patch(
+  "/:id/logo",
+  multerCarLogo.single("logo"),
+  carController.updateLogo,
+);
+
 carRouter.delete("/:id", carController.delete);
 
 module.exports = carRouter;

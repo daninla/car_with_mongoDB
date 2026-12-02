@@ -1,0 +1,55 @@
+@baseUrl = http://localhost:5000/api/cars
+@carId = 6b06eca1e675d2dee92bcfdd
+
+
+GET {{baseUrl}}?page=1&limit=5
+###################
+
+GET {{baseUrl}}/{{carId}}
+###################
+
+GET {{baseUrl}}/brand/Toyota
+###################
+
+GET {{baseUrl}}/color/Black
+###################
+
+
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "brand": "Toyota",
+  "model": "Camry",
+  "year": 2022,
+  "color": "Black",
+  "engineType": "Hybrid",
+  "bodyworkType": "Sedan",
+  "gearType": "Automatic",
+  "isNew": true,
+  "price": 32000,
+  "typeId": "650000000000000000000001"
+}
+###################
+
+PATCH {{baseUrl}}/{{carId}}
+Content-Type: application/json
+
+{
+  "color": "White",
+  "price": 31000
+}
+###################
+
+PATCH {{baseUrl}}/{{carId}}/logo
+Content-Type: multipart/form-data; boundary=RestClientBoundary
+
+--RestClientBoundary
+Content-Disposition: form-data; name="logo"; filename="logo.jpeg"
+Content-Type: image/jpeg
+
+< ./logo.jpeg
+--RestClientBoundary--
+###################
+
+DELETE {{baseUrl}}/{{carId}}

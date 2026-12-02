@@ -31,5 +31,5 @@ const typeSchema = new Schema(
   },
 );
 
-const TypeCar = mongoose.model("TypeCar", typeSchema);
-module.exports = TypeCar;
+const Type = mongoose.model("Type", typeSchema);
+module.exports = Type;

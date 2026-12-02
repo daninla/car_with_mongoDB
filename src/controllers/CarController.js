@@ -15,6 +15,23 @@ class CarController extends BaseController {
     const data = await this.model.find({ color: req.params.color });
     res.json({ success: true, data });
   };
+
+  updateLogo = async (req, res) => {
+    if (!req.file) {
+      return res
+        .status(400)
+        .json({ success: false, message: "No file uploaded" });
+    }
+    const updatedCar = await this.model.findByIdAndUpdate(
+      req.params.id,
+      { logo: req.file.filename },
+      { new: true },
+    );
+    if (!updatedCar) {
+      return res.status(404).json({ success: false, message: "Car not found" });
+    }
+    res.json({ success: true, data: updatedCar });
+  };
 }
 
 module.exports = new CarController();
