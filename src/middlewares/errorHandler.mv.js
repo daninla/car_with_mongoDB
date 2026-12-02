@@ -1,5 +1,6 @@
-import createError from "http-errors";
-import mongoose from "mongoose";
+const createError = require("http-errors");
+const mongoose = require("mongoose");
+const yup = require("yup");
 
 const { MongoServerError, MongoNetworkError } = mongoose.mongo;
 
@@ -14,6 +15,17 @@ const normalizeError = (err) => {
   if (err instanceof mongoose.Error.ValidationError) {
     const details = Object.fromEntries(
       Object.entries(err.errors).map(([field, e]) => [field, e.message]),
+    );
+    return createError(400, "Validation failed", {
+      type: "validation",
+      details,
+    });
+  }
+
+  if (err instanceof yup.ValidationError) {
+    const errors = err.inner.length ? err.inner : [err];
+    const details = Object.fromEntries(
+      errors.map(({ path, message }) => [path || "input", message]),
     );
     return createError(400, "Validation failed", {
       type: "validation",
@@ -58,12 +70,11 @@ const normalizeError = (err) => {
   return createError(500, "Internal server error", { type: "server" });
 };
 
-export const notFound = (req, res, next) => {
+const notFound = (req, res, next) => {
   next(createError(404, `Route ${req.method} ${req.originalUrl} not found`));
 };
 
-// eslint-disable-next-line no-unused-vars
-export const errorHandler = (err, req, res, next) => {
+const errorHandler = (err, req, res, next) => {
   const error = normalizeError(err);
   const isServerError = error.status >= 500;
 
@@ -84,3 +95,5 @@ export const errorHandler = (err, req, res, next) => {
     },
   });
 };
+
+module.exports = { notFound, errorHandler };

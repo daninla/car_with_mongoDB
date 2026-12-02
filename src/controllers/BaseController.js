@@ -12,11 +12,18 @@ class BaseController {
 
   getAll = async (req, res) => {
     const { page, limit } = req.pagination;
-    const data = await this.model
-      .find()
-      .limit(limit * 1)
-      .skip((page - 1) * limit);
-    res.json({ success: true, data });
+    const [data, total] = await Promise.all([
+      this.model
+        .find()
+        .sort({ createdAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit),
+    ]);
+
+    res.json({
+      success: true,
+      data,
+    });
   };
 
   getById = async (req, res) => {
@@ -40,6 +47,7 @@ class BaseController {
     res.json({ success: true, data });
   };
 }
-modules.exports = {
+
+module.exports = {
   BaseController,
 };
